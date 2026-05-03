@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Voice Collector</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<header>
+  <h1>Voice Collector</h1>
+  <p class="sub">Collect a voice, then make it say anything — powered by OmniVoice.</p>
+  <div id="status-bar" class="status idle">Model: <span id="status-text">checking…</span></div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="collect">1. Collect</button>
+  <button class="tab" data-tab="library">2. Library <span id="voice-count" class="badge">0</span></button>
+  <button class="tab" data-tab="speak">3. Speak</button>
+</nav>
+
+<main>
+
+<!-- COLLECT -->
+<section id="tab-collect" class="panel active">
+  <h2>Add a voice</h2>
+  <p class="hint">Record 3–10 seconds of clean speech, or upload a clip. Type the exact transcript for best cloning quality.</p>
+
+  <div class="recorder">
+    <button id="rec-btn" class="big">● Record</button>
+    <span id="rec-time" class="rec-time">0.0s</span>
+    <span class="or">— or —</span>
+    <label class="upload">
+      <input type="file" id="file-input" accept="audio/*" hidden />
+      Upload audio
+    </label>
+  </div>
+
+  <audio id="rec-preview" controls hidden></audio>
+
+  <form id="voice-form" class="form">
+    <label>Name <input id="v-name" required placeholder="e.g. 엄마, John, Narrator" /></label>
+    <label>Language
+      <select id="v-language">
+        <option value="auto">auto</option>
+        <option value="ko">Korean</option>
+        <option value="en">English</option>
+        <option value="zh">Chinese</option>
+        <option value="ja">Japanese</option>
+        <option value="es">Spanish</option>
+        <option value="fr">French</option>
+        <option value="de">German</option>
+        <option value="other">Other</option>
+      </select>
+    </label>
+    <label>Transcript (what the recording says)
+      <textarea id="v-transcript" rows="3" placeholder="Leave blank to let Whisper auto-transcribe"></textarea>
+    </label>
+    <button id="save-btn" type="submit" disabled>Save voice</button>
+  </form>
+  <div id="collect-msg" class="msg"></div>
+</section>
+
+<!-- LIBRARY -->
+<section id="tab-library" class="panel">
+  <h2>Saved voices</h2>
+  <ul id="voice-list" class="voice-list">
+    <li class="empty">No voices yet. Add one in the Collect tab.</li>
+  </ul>
+</section>
+
+<!-- SPEAK -->
+<section id="tab-speak" class="panel">
+  <h2>Make it speak</h2>
+  <form id="tts-form" class="form">
+    <label>Voice
+      <select id="tts-voice">
+        <option value="">— Auto voice (no clone) —</option>
+      </select>
+    </label>
+    <label>Text
+      <textarea id="tts-text" rows="6" required placeholder="Type any text in any language…">Hello, this is your cloned voice speaking.</textarea>
+    </label>
+    <details>
+      <summary>Voice design (optional, ignored if a voice is selected)</summary>
+      <label>Instruct
+        <input id="tts-instruct" placeholder="e.g. female, low pitch, british accent" />
+      </label>
+    </details>
+    <button id="speak-btn" type="submit">Generate</button>
+  </form>
+  <div id="speak-msg" class="msg"></div>
+  <audio id="speak-audio" controls hidden></audio>
+</section>
+
+</main>
+
+<footer>
+  <small>OmniVoice can take 30–60s on first generation while the model downloads/loads. Subsequent calls are fast.</small>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
